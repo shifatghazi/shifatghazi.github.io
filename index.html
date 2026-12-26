@@ -287,7 +287,7 @@ Type <span class="k">'help'</span> to see available commands.
 .feat.flip .scope{order:-1}
 .lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
 .lk .btn{min-height:42px;padding:0 18px}
-.live{width:8px;height:8px;border-radius:50%;background:#3ddc84;display:inline-block}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;display:inline-block}
 .feat p{font-size:16px}
 .scope{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;min-height:260px}
 .scope header{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--mute);margin-bottom:8px}
@@ -302,8 +302,22 @@ Type <span class="k">'help'</span> to see available commands.
 #lfo div{animation:sw .35s ease-out}
 @keyframes sw{from{opacity:0;transform:translateY(6px)}}
 #lfo b{font-weight:500;color:var(--ink)}#lfo .pl{color:var(--vio)}#lfo .ok{color:var(--teal)}#lfo .no{color:var(--red)}
-.flt{flex:1;list-style:none;counter-reset:f;display:grid;align-content:space-evenly;font:12.5px/1.75 var(--mono);color:var(--ink)}
-.flt li{counter-increment:f}.flt li::before{content:"0" counter(f);color:var(--vio);margin-right:14px}
+#iag{width:100%;max-height:200px;display:block}
+#iag line{stroke:var(--line2);stroke-width:1.5}
+#iag rect{fill:var(--card);stroke:color-mix(in srgb,var(--teal) 55%,transparent);stroke-width:1.2;transition:stroke .3s,fill .3s}
+#iag text{font:500 11px var(--mono);fill:var(--ink);text-anchor:middle}
+#iag .bad rect{stroke:var(--red);fill:color-mix(in srgb,var(--red) 20%,var(--card));animation:iap 1s ease-in-out infinite}
+#iag .warn rect{stroke:color-mix(in srgb,var(--red) 65%,transparent)}
+#iag .look rect{stroke:var(--vio);stroke-width:2.4}
+@keyframes iap{50%{stroke-width:3.5}}
+#iao{flex:1;min-height:134px;margin-top:8px;font:12px/1.75 var(--mono);color:var(--mute)}
+#iao div{animation:sw .35s ease-out}
+#iao b{font-weight:500;color:var(--vio)}#iao .ok{color:var(--teal)}#iao .no{color:var(--red)}
+.iab{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.iab button{font:500 12px var(--mono);min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;transition:all .2s}
+.iab button:hover,.iab button.on{border-color:var(--vio);color:var(--vio)}
+@media(max-width:600px){#ia header{flex-direction:column;gap:2px}.iab{gap:6px}.iab button{padding:0 9px;font-size:11px}#iao{min-height:200px;font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){#iag .bad rect,#iao div{animation:none}}
 .more{grid-column:span 2;align-items:center;justify-content:center;text-align:center;border-style:dashed;min-height:220px}
 .more b{font:600 22px var(--disp);display:block;margin-bottom:8px}
 @media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.more{grid-column:auto}.feat,.feat.flip{grid-template-columns:1fr}.feat.flip .scope{order:0}}
@@ -322,12 +336,14 @@ Type <span class="k">'help'</span> to see available commands.
         <h3>Incident Autopilot — AI Incident-Response Agent</h3>
         <p>An LLM agent that investigates production incidents with 7 telemetry tools and proposes a guarded fix for a human to approve. A fault-injection benchmark breaks a 6-service system in 9 different ways and scores every diagnosis; the rule-based baseline resolves 5 of 9 with 0 harmful actions.</p>
         <div class="chips"><span class="chip v">TypeScript</span><span class="chip v">Next.js</span><span class="chip v">Kubernetes</span><span class="chip v">Terraform</span><span class="chip v">LLM tool calling</span></div>
-        <div class="lk"><a class="btn main" href="https://incident-autopilot-two.vercel.app" target="_blank" rel="noopener"><i class="live"></i>Live demo ↗</a><a class="btn" href="https://github.com/shifatghazi/incident-autopilot" target="_blank" rel="noopener">GitHub →</a></div>
+        <div class="lk"><a class="btn main" href="https://incident-autopilot-two.vercel.app" target="_blank" rel="noopener"><i class="dot"></i>Live demo ↗</a><a class="btn" href="https://github.com/shifatghazi/incident-autopilot" target="_blank" rel="noopener">GitHub →</a></div>
       </div>
-      <div class="scope" aria-hidden="true">
-        <header><span>fault-injection benchmark</span><b>9 scenarios</b></header>
-        <div class="steps"><span>detect</span><span>diagnose</span><span>approve</span><span>recover</span></div>
-        <ol class="flt"><li>bad deploy</li><li>config error</li><li>crash loop</li><li>third-party outage</li><li>red-herring deploy</li><li>memory leak</li><li>connection pool exhaustion</li><li>traffic spike</li><li>prompt injection in logs</li></ol>
+      <div class="scope" id="ia">
+        <header><span>incident response (scripted demo)</span><b id="ias">healthy</b></header>
+        <div class="steps" id="iast" aria-hidden="true"><span>detect</span><span>diagnose</span><span>approve</span><span>recover</span></div>
+        <svg id="iag" viewBox="0 0 360 160" aria-hidden="true"><line x1="44" y1="80" x2="136" y2="80"/><line x1="136" y1="80" x2="232" y2="26"/><line x1="136" y1="80" x2="232" y2="80"/><line x1="136" y1="80" x2="232" y2="134"/><line x1="232" y1="134" x2="320" y2="134"/><g id="iap"></g><g class="nd" data-n="gateway"><rect x="6" y="66" width="76" height="28" rx="8"/><text x="44" y="84">gateway</text></g><g class="nd" data-n="checkout"><rect x="98" y="66" width="76" height="28" rx="8"/><text x="136" y="84">checkout</text></g><g class="nd" data-n="cart"><rect x="194" y="12" width="76" height="28" rx="8"/><text x="232" y="30">cart</text></g><g class="nd" data-n="inventory"><rect x="194" y="66" width="76" height="28" rx="8"/><text x="232" y="84">inventory</text></g><g class="nd" data-n="payments"><rect x="194" y="120" width="76" height="28" rx="8"/><text x="232" y="138">payments</text></g><g class="nd" data-n="bank"><rect x="282" y="120" width="76" height="28" rx="8"/><text x="320" y="138">bank</text></g></svg>
+        <div id="iao" aria-hidden="true"></div>
+        <div class="iab" id="iab"><button type="button" data-k="0">Bad deploy</button><button type="button" data-k="1">Traffic spike</button><button type="button" data-k="2">Bank outage</button></div>
       </div>
     </div>
     <div class="pc feat flip rv">
@@ -336,7 +352,7 @@ Type <span class="k">'help'</span> to see available commands.
         <h3>NetWatch — Network Anomaly Detection</h3>
         <p>Low-latency, event-driven C++20 engine that ingests optical network telemetry (latency, packet loss, jitter, BER) via inotify, runs a rolling-window Z-score detector with per-metric adaptive thresholds, and streams alerts over a gRPC server-streaming API to a live dashboard.</p>
         <div class="chips"><span class="chip v">C++20</span><span class="chip v">gRPC</span><span class="chip v">Protobuf</span><span class="chip v">Docker</span><span class="chip v">WebAssembly</span><span class="chip v">inotify</span></div>
-        <div class="lk"><a class="btn main" href="https://netwatch-blue.vercel.app" target="_blank" rel="noopener"><i class="live"></i>Live demo ↗</a><a class="btn" href="https://github.com/shifatghazi/netwatch" target="_blank" rel="noopener">GitHub →</a></div>
+        <div class="lk"><a class="btn main" href="https://netwatch-blue.vercel.app" target="_blank" rel="noopener"><i class="dot"></i>Live demo ↗</a><a class="btn" href="https://github.com/shifatghazi/netwatch" target="_blank" rel="noopener">GitHub →</a></div>
       </div>
       <div class="scope" aria-hidden="true">
         <header><span>rx_power · rolling z-score (demo signal)</span><b id="zs">z = 0.00</b></header>
@@ -349,7 +365,7 @@ Type <span class="k">'help'</span> to see available commands.
         <h3>LocaleForge — Localization Pipeline</h3>
         <p>Go (Gin) REST service that parses, reviews and exports UI strings from Qt Linguist and XLIFF files. RAG translation suggestions come from pgvector semantic search, and a validation-and-retry loop rejects LLM output with broken placeholders, markup or length before it's saved. Deployed serverless on Vercel with Neon Postgres, behind a CI/CD quality gate.</p>
         <div class="chips"><span class="chip v">Go</span><span class="chip v">Gin</span><span class="chip v">PostgreSQL</span><span class="chip v">pgvector</span><span class="chip v">MySQL</span><span class="chip v">Docker</span><span class="chip v">CI/CD</span></div>
-        <div class="lk"><a class="btn main" href="https://localeforge-pi.vercel.app" target="_blank" rel="noopener"><i class="live"></i>Live demo ↗</a><a class="btn" href="https://github.com/shifatghazi/localeforge" target="_blank" rel="noopener">GitHub →</a></div>
+        <div class="lk"><a class="btn main" href="https://localeforge-pi.vercel.app" target="_blank" rel="noopener"><i class="dot"></i>Live demo ↗</a><a class="btn" href="https://github.com/shifatghazi/localeforge" target="_blank" rel="noopener">GitHub →</a></div>
       </div>
       <div class="scope" aria-hidden="true">
         <header><span>translation pipeline (demo strings)</span><b id="lfl">fr</b></header>
@@ -453,27 +469,31 @@ html.light #pst{color:#4a4866}
 
 <!-- HOBBIES -->
 <style>
-#hobbies{background:var(--bg2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
-.hob img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;display:block}
-.hl2{display:grid;gap:12px;margin-top:28px}
-.hl2>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:transform .3s,border-color .3s}
-.hl2>div:hover{transform:translateX(6px);border-color:color-mix(in srgb,var(--teal) 50%,transparent)}
-.hl2 svg{width:44px;height:44px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
-.hl2 b{font:600 17px var(--disp);display:block}
-.hl2 p{font-size:14.5px;color:var(--mute)}
-@media(max-width:900px){#hobbies{grid-template-columns:1fr}.hob{max-width:440px}.hob img{aspect-ratio:4/5}}
+#hobbies{background:var(--bg2)}
+.hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.hc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.hc:hover{border-color:color-mix(in srgb,var(--teal) 50%,transparent)}
+.hi{overflow:hidden;aspect-ratio:4/5}
+.hi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hc:hover img{transform:scale(1.06)}
+.hc figcaption{padding:18px}
+.hc b{font:600 18px var(--disp);display:block;margin-bottom:4px}
+.hc p{font-size:14.5px;color:var(--mute)}
+@media(max-width:1000px){.hg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.hg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hc:hover img{transform:none}}
 </style>
 <section id="hobbies">
-  <div class="hob rv"><img src="img/hike.jpg" alt="Shifat hiking with a GoPro, mountains behind"></div>
   <div class="rv">
     <span class="kick">// beyond the code</span>
     <h2>Life outside the terminal</h2>
-    <p class="lead">When I'm not building software, you'll find me outdoors, on the court, or on the slopes.</p>
-    <div class="hl2">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3 3.5 9.8 0 12.8M18.4 5.6c-3.5 3-3.5 9.8 0 12.8"/></svg><div><b>Basketball</b><p>Huge fan of the <strong>Golden State Warriors</strong> — love pickup games and following the team.</p></div></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 20 9 8l4 6 3-4 6 10Z"/><circle cx="17" cy="5" r="2"/></svg><div><b>Hiking with GoPro</b><p>Taking my GoPro on trails — capturing mountain views across Canada and beyond.</p></div></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 20 21 9M5 21l16-9"/><circle cx="15" cy="4" r="2"/><path d="m13 7-3 5 4 2"/></svg><div><b>Skiing</b><p>Groomed runs or backcountry — skiing is my go-to winter recharge.</p></div></div>
-    </div>
+    <p class="lead">When I'm not building software, you'll find me on the court, on the trails, or on the slopes.</p>
+  </div>
+  <div class="hg">
+    <figure class="hc rv"><div class="hi"><img src="img/basketball.jpg" alt="Player in a white number 32 Brodie jersey driving to the basket" loading="lazy"></div><figcaption><b>Basketball</b><p>I play in the <strong>Brodie League</strong> as #32. Also a huge <strong>Golden State Warriors</strong> fan.</p></figcaption></figure>
+    <figure class="hc rv"><div class="hi"><img src="img/team.jpg" alt="Basketball team in white Brodie jerseys posing on the court" loading="lazy"></div><figcaption><b>League nights</b><p>Suiting up with the team. Good passing and clear communication work on the court, too.</p></figcaption></figure>
+    <figure class="hc rv"><div class="hi"><img src="img/hike.jpg" alt="Shifat hiking with a GoPro, mountains behind" loading="lazy"></div><figcaption><b>Hiking with GoPro</b><p>Taking my GoPro on trails and capturing mountain views across Canada and beyond.</p></figcaption></figure>
+    <figure class="hc rv"><div class="hi"><img src="img/ski.jpg" alt="Skier in a helmet and goggles giving two thumbs up on a snowy summit" loading="lazy"></div><figcaption><b>Skiing</b><p>Groomed runs or backcountry, skiing is my go-to winter recharge.</p></figcaption></figure>
   </div>
 </section>
 
@@ -811,6 +831,58 @@ async function lfRun(){
 }
 new IntersectionObserver(e=>lfVis=e[0].isIntersecting).observe(lfo);
 lfRun();
+
+/* ---------- Incident Autopilot walkthrough ---------- */
+{
+  const POS={gateway:[44,80],checkout:[136,80],cart:[232,26],inventory:[232,80],payments:[232,134],bank:[320,134]};
+  const ROUTES=[['gateway','checkout','cart'],['gateway','checkout','inventory'],['gateway','checkout','payments','bank']];
+  const SC=[
+   {root:'payments',up:['gateway','checkout'],alert:'error rate up at gateway + checkout',log:[['get_error_traces','errors start in payments','payments'],['get_recent_changes','payments 1.4.0 just deployed','payments']],fix:'roll back payments',done:'payments rolled back, errors cleared'},
+   {root:'checkout',up:['gateway'],busy:1,alert:'latency climbing, requests queueing',log:[['get_latency_breakdown','time is spent inside checkout','checkout'],['get_recent_changes','no deploys, traffic is up 5x','gateway']],fix:'add checkout replicas',done:'checkout scaled, queue drained'},
+   {root:'bank',up:['gateway','checkout','payments'],alert:'payments timing out',log:[['get_recent_changes','gateway deploy is unrelated','gateway'],['get_error_traces','external bank is not responding','bank']],fix:'escalate, no risky change',done:'on-call paged, bank back online'}
+  ];
+  const box=$('ia'),out=$('iao'),stat=$('ias'),st=[...$('iast').children],btn=[...$('iab').children],pg=$('iap');
+  const nd=Object.fromEntries([...box.querySelectorAll('.nd')].map(n=>[n.dataset.n,n]));
+  let run=0,next=0,vis=false,fault=null,last=0;
+  const pk=[];for(let i=0;i<22;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',2.6);pg.appendChild(c);pk.push({c,r:ROUTES[i%3],t:-Math.random()*3,x:i>11})}
+  function move(now){
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    if(vis)pk.forEach(p=>{
+      p.t+=dt*.85;const k=Math.floor(p.t),f=p.t-k;
+      if(p.t<0||(p.x&&!(fault&&fault.busy))){p.c.style.opacity=0;if(p.t>2)p.t=-Math.random();return}
+      const stop=fault?p.r.indexOf(fault.root):-1;
+      if(k>=p.r.length-1||(stop>=0&&p.t>=stop)){p.t=-Math.random()*1.2;p.r=ROUTES[Math.floor(Math.random()*3)];p.c.style.opacity=0;return}
+      const[a,b]=[POS[p.r[k]],POS[p.r[k+1]]];
+      p.c.setAttribute('cx',a[0]+(b[0]-a[0])*f);p.c.setAttribute('cy',a[1]+(b[1]-a[1])*f);p.c.style.opacity=1;p.c.style.fill=stop>=0?'var(--red)':'var(--teal)';
+    });
+    requestAnimationFrame(move);
+  }
+  const step=k=>st.forEach((e,i)=>{e.classList.toggle('on',i===k);e.classList.toggle('done',i<k)});
+  const say=h=>out.insertAdjacentHTML('beforeend',`<div>${h}</div>`);
+  const clear=()=>Object.values(nd).forEach(n=>n.classList.remove('bad','warn','look'));
+  const look=n=>Object.entries(nd).forEach(([k,e])=>e.classList.toggle('look',k===n));
+  const status=(t,al)=>{stat.textContent=t;stat.className=al?'al':''};
+  async function play(k){
+    const me=++run,x=SC[k];next=(k+1)%SC.length;
+    const w=async ms=>{if(RM)return me===run;let d=0;while(d<ms){await wait(100);if(me!==run)return false;if(vis)d+=100}return true};
+    btn.forEach((b,i)=>b.classList.toggle('on',i===k));out.innerHTML='';clear();fault=null;step(-1);status('healthy');
+    if(!await w(900))return;
+    fault=x;nd[x.root].classList.add('bad');x.up.forEach(n=>nd[n].classList.add('warn'));step(0);status('incident',1);say(`<span class="no">alert</span> ${x.alert}`);
+    if(!await w(1700))return;
+    step(1);
+    for(const[t,r,n]of x.log){look(n);say(`<b>${t}</b> ${r}`);if(!await w(1700))return}
+    look(x.root);step(2);status('needs approval',1);say(`<b>proposed fix</b> ${x.fix}`);
+    if(!await w(1800))return;
+    say('<span class="ok">\u2713 approved by a human</span>');
+    if(!await w(900))return;
+    fault=null;clear();step(3);status('recovered');say(`<span class="ok">\u2713 ${x.done}</span>`);
+    if(RM||!await w(3600))return;
+    play(next);
+  }
+  btn.forEach((b,i)=>b.addEventListener('click',()=>play(i)));
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(box);
+  play(0);if(!RM)requestAnimationFrame(move);
+}
 
 watchRv();
 
