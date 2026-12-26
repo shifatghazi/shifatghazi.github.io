@@ -194,7 +194,7 @@ Type <span class="k">'help'</span> to see available commands.
   <div class="rv">
     <span class="kick">// about</span>
     <h2>Building real systems,<br>not just homework.</h2>
-    <p>I'm a <strong>Software Engineering student at Carleton University</strong> with hands-on industry experience across 4 internships — building automation software at Kinaxis, optical networking software at Ciena, data pipelines for the Government of Canada, and ML research at Carleton.</p>
+    <p>I'm a <strong>Software Engineering student at Carleton University</strong> with hands-on industry experience across 4 internships — building AI agents and automation at Kinaxis, embedded optical networking software at Ciena, data pipelines for the Government of Canada, and ML research at Carleton.</p>
     <p>My work spans <strong>systems programming, data engineering and applied AI</strong>. I hold a <strong>Government of Canada Secret Clearance</strong> and I'm drawn to problems where performance and reliability actually matter.</p>
     <div class="roles">
       <div><b>Director of Technology</b><span>CUSEC</span></div>
@@ -302,6 +302,8 @@ Type <span class="k">'help'</span> to see available commands.
 #lfo div{animation:sw .35s ease-out}
 @keyframes sw{from{opacity:0;transform:translateY(6px)}}
 #lfo b{font-weight:500;color:var(--ink)}#lfo .pl{color:var(--vio)}#lfo .ok{color:var(--teal)}#lfo .no{color:var(--red)}
+.flt{flex:1;list-style:none;counter-reset:f;display:grid;align-content:space-evenly;font:12.5px/1.75 var(--mono);color:var(--ink)}
+.flt li{counter-increment:f}.flt li::before{content:"0" counter(f);color:var(--vio);margin-right:14px}
 .more{grid-column:span 2;align-items:center;justify-content:center;text-align:center;border-style:dashed;min-height:220px}
 .more b{font:600 22px var(--disp);display:block;margin-bottom:8px}
 @media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.more{grid-column:auto}.feat,.feat.flip{grid-template-columns:1fr}.feat.flip .scope{order:0}}
@@ -311,10 +313,24 @@ Type <span class="k">'help'</span> to see available commands.
   <div class="rv">
     <span class="kick">// projects</span>
     <h2>Things I've built</h2>
-    <p class="lead">Systems programming, real-time detection, game dev, web apps and low-level engineering.</p>
+    <p class="lead">AI agents, systems programming, real-time detection, game dev, web apps and low-level engineering.</p>
   </div>
   <div class="pg" id="pg">
     <div class="pc feat rv">
+      <div style="display:flex;flex-direction:column">
+        <small>Featured · AI agents &amp; reliability</small>
+        <h3>Incident Autopilot — AI Incident-Response Agent</h3>
+        <p>An LLM agent that investigates production incidents with 7 telemetry tools and proposes a guarded fix for a human to approve. A fault-injection benchmark breaks a 6-service system in 9 different ways and scores every diagnosis; the rule-based baseline resolves 5 of 9 with 0 harmful actions.</p>
+        <div class="chips"><span class="chip v">TypeScript</span><span class="chip v">Next.js</span><span class="chip v">Kubernetes</span><span class="chip v">Terraform</span><span class="chip v">LLM tool calling</span></div>
+        <div class="lk"><a class="btn main" href="https://incident-autopilot-two.vercel.app" target="_blank" rel="noopener"><i class="live"></i>Live demo ↗</a><a class="btn" href="https://github.com/shifatghazi/incident-autopilot" target="_blank" rel="noopener">GitHub →</a></div>
+      </div>
+      <div class="scope" aria-hidden="true">
+        <header><span>fault-injection benchmark</span><b>9 scenarios</b></header>
+        <div class="steps"><span>detect</span><span>diagnose</span><span>approve</span><span>recover</span></div>
+        <ol class="flt"><li>bad deploy</li><li>config error</li><li>crash loop</li><li>third-party outage</li><li>red-herring deploy</li><li>memory leak</li><li>connection pool exhaustion</li><li>traffic spike</li><li>prompt injection in logs</li></ol>
+      </div>
+    </div>
+    <div class="pc feat flip rv">
       <div style="display:flex;flex-direction:column">
         <small>Featured · real-time systems</small>
         <h3>NetWatch — Network Anomaly Detection</h3>
@@ -327,7 +343,7 @@ Type <span class="k">'help'</span> to see available commands.
         <canvas id="spark"></canvas>
       </div>
     </div>
-    <div class="pc feat flip rv">
+    <div class="pc feat rv">
       <div style="display:flex;flex-direction:column">
         <small>Featured · backend &amp; AI</small>
         <h3>LocaleForge — Localization Pipeline</h3>
@@ -542,15 +558,15 @@ if(RM)typed.textContent=titles[0];else setTimeout(type,700);
 
 /* ---------- experience ---------- */
 const jobs=[
- {c:'Kinaxis',r:'Software Engineer Intern',d:'Sept 2026 – Present',l:'Kanata, Ontario',b:['Building enterprise tools on the <strong>Design &amp; Solution Development</strong> team in an <strong>Agile</strong> workflow, promoting releases across <strong>Dev, UAT, and Production</strong> environments with iterative user-driven testing.','Developing the <strong>Intelligent Front Door</strong>, an <strong>AI-driven self-service assistant</strong> built with <strong>Apex</strong> backend services and <strong>LWC (HTML, CSS, JavaScript)</strong> and deployed on <strong>Salesforce</strong>.','Orchestrating <strong>agentic workflows</strong> in <strong>n8n</strong> connected to <strong>Salesforce</strong> through <strong>MCP servers</strong>, using reusable agent skills versioned in <strong>GitHub</strong>, and evaluating <strong>LangChain</strong> for code-based orchestration.','Built data pipelines indexing <strong>10,000+</strong> KB articles, resolved cases, Jira tickets, and Confluence pages, and designed <strong>Coveo query pipelines</strong> for retrieval, with <strong>n8n</strong> enforcing <strong>user-specific access controls</strong> on results.','Integrating services end to end through <strong>REST API</strong> endpoints; running servers on <strong>GCP</strong> with <strong>Terraform</strong> infrastructure-as-code.'],t:['Salesforce','Apex','LWC','n8n','MCP','Agentic Workflows','LangChain','Coveo','GCP','Terraform','REST APIs']},
- {c:'Ciena',r:'Software Engineer Intern',d:'Sept 2025 – Aug 2026',l:'Kanata, Ontario',b:['Developed <strong>optical networking software</strong> in <strong>C, C++, and Python</strong> on <strong>Linux</strong> for the <strong>Waveserver Platform</strong>, spanning CLI, microservices, and hardware integration.','Redesigned request routing in the <strong>Model Translator microservice</strong> to communicate directly through <strong>Traffic Manager</strong>, removing <strong>Config Manager</strong> from the critical path and reducing end-to-end latency.','Migrated <strong>Waveserver CLI</strong> commands from internal YANG models to the <strong>External YANG northbound interface (NBI)</strong> through the <strong>WS-YANG Domain</strong>, preserving CLI behaviour while decoupling from legacy models.','Performed <strong>hardware–software integration testing</strong> on Waveserver hardware by injecting test attributes into <strong>XCVR modules</strong>, analyzing packet responses, and tracing defects across system architecture.','Developed and validated software using <strong>Git, Bitbucket, Jenkins, Docker, Yocto, Kubernetes, JIRA, Grafana, GDB, gTest, and ptest</strong> within Linux-based development environments.'],t:['C/C++','Python','Linux','YANG','Kubernetes','Jenkins','Docker','GDB']},
- {c:'Government of Canada',r:'Data Engineer Intern',d:'Jan 2025 – Aug 2025',l:'Gatineau, Quebec',b:['Developed a <strong>Governance App</strong> using <strong>Power Apps</strong> to centralize large-scale <strong>Dataverse</strong> and <strong>SharePoint</strong> datasets, improving accessibility and reducing workflow complexity by <strong>50%</strong>.','Built <strong>ETL pipelines</strong> and <strong>data dashboards</strong> using <strong>SQL, Python, Power BI, and Azure</strong> (Databricks, Synapse, Data Factory) to support data-driven decision-making.','Designed and automated <strong>data access workflows</strong> using <strong>Power Automate</strong>, implementing <strong>security group-based approval processes</strong> to control permissions across datasets.'],t:['SQL','Azure','Power Apps','Databricks','Python','Power BI']},
- {c:'Carleton University',r:'Undergraduate ML Research Assistant',d:'May 2025 – Aug 2025',l:'Ottawa, Ontario',b:['Applied <strong>local LLMs</strong> (<strong>Ollama</strong>, <strong>Python</strong>) to analyze <strong>firewall logs</strong> and find anomalies, automating cybersecurity tasks.','Designed and implemented <strong>RAG pipelines</strong> to extract and contextualize <strong>threat intelligence</strong> from large security datasets.'],t:['LLMs','RAG','Ollama','Python']},
+ {c:'Kinaxis',r:'Software Engineer Intern',d:'Sept 2026 – Present',l:'Kanata, Ontario',b:['Building enterprise tools on the <strong>Design &amp; Solution Development</strong> team in an <strong>Agile</strong> workflow, promoting releases across <strong>3 environments</strong> (Dev, UAT, Production) with iterative user-driven testing.','Developing the <strong>Intelligent Front Door</strong>, an <strong>AI-driven self-service assistant</strong> built with <strong>Apex</strong> and <strong>LWC</strong> (HTML, CSS, JavaScript) on <strong>Salesforce</strong>, reducing its LLM token usage by <strong>20%</strong>.','Building the <strong>orchestration engine</strong> in <strong>n8n</strong>, orchestrating <strong>~15 agentic workflows</strong> (<strong>100+ nodes</strong>) connected to Salesforce through <strong>MCP servers</strong>; validating task completion across multiple test cases.','Built data pipelines indexing <strong>10,000+</strong> items from <strong>4 knowledge sources</strong> (KB articles, resolved cases, Jira tickets, Confluence pages) and designed <strong>Coveo query pipelines</strong> for retrieval, with n8n enforcing user-specific access controls on results.','Re-engineering <strong>microservices</strong> and proposing architectural improvements based on service dependencies and data flow, integrating them through <strong>REST API endpoints</strong> on <strong>GCP</strong> servers managed with <strong>Terraform</strong> infrastructure-as-code.'],t:['Salesforce','Apex','LWC','n8n','MCP','Agentic Workflows','Microservices','Coveo','GCP','Terraform','REST APIs']},
+ {c:'Ciena',r:'Software Engineer Intern',d:'Sept 2025 – Aug 2026',l:'Kanata, Ontario',b:['Developed <strong>embedded software</strong> for optical networking in <strong>C, C++, and Python</strong> on <strong>Embedded Linux (Yocto)</strong>, adding and modifying <strong>3,000+ lines</strong> across <strong>~100 files</strong> in the <strong>Waveserver</strong> CLI, microservices, and hardware abstraction layers.','Re-architected request routing in the <strong>Model Translator</strong> microservice to communicate directly through <strong>Traffic Manager</strong>, removing Config Manager from the critical path and reducing end-to-end latency.','Migrated Waveserver CLI commands from internal <strong>YANG</strong> data models to the External YANG <strong>northbound interface (NBI)</strong> through the WS-YANG Domain, preserving CLI behaviour while decoupling from legacy models.','Performed <strong>hardware–software integration</strong> testing by injecting test attributes into <strong>XCVR (optical transceiver)</strong> modules, analyzing packet-level responses, and performing <strong>root-cause analysis</strong> of defects across the system architecture.','Debugged and validated software with <strong>GDB, gTest, and ptest</strong> using <strong>Jenkins CI/CD</strong>, <strong>Docker</strong>, Yocto, <strong>Kubernetes</strong>, and Grafana on Linux.'],t:['C/C++','Python','Embedded Linux','Yocto','YANG','Kubernetes','Jenkins','Docker','GDB','gTest']},
+ {c:'Government of Canada',r:'Data Engineer Intern',d:'Jan 2025 – Aug 2025',l:'Gatineau, Quebec',b:['Built a Governance App in <strong>Power Apps</strong> (Power Fx) managing <strong>2,000+ data points</strong> in Dataverse and SharePoint for stakeholders across the department, securing CRUD operations with <strong>role-based access control (RBAC)</strong> and cutting workflow complexity by <strong>50%</strong>.','Mapped <strong>security groups</strong> to RBAC permissions, automating access approvals through <strong>30 nodes</strong> of <strong>Power Automate</strong> workflows.','Built <strong>SQL</strong> databases and staging tables holding 2,000+ data points, feeding SharePoint through <strong>Python ETL pipelines</strong> on Azure.','Developed <strong>~15 dynamic Power BI dashboards</strong> using DAX, SQL, Python, and <strong>Azure</strong> (Databricks, Synapse, Data Factory).','Promoted <strong>5 releases</strong> from Dev to UAT to Production, validating each with functional and <strong>user acceptance testing (UAT)</strong>.'],t:['SQL','Python','Azure','Databricks','Power Apps','Power Automate','Power BI','DAX','RBAC']},
+ {c:'Carleton University',r:'Undergraduate ML Research Assistant',d:'May 2025 – Aug 2025',l:'Ottawa, Ontario',b:['Applied <strong>local LLMs</strong> (<strong>Ollama</strong>, <strong>Python</strong>) to analyze <strong>firewall logs</strong> and detect anomalies, automating cybersecurity tasks.','Designed and implemented <strong>RAG pipelines</strong> to extract and contextualize <strong>threat intelligence</strong> from large security datasets.'],t:['LLMs','RAG','Ollama','Python']},
  {c:'Flex Point Security',r:'IT Security Intern',d:'May 2024 – Aug 2024',l:'Toronto, Ontario',b:['Automated administrative and security tasks with <strong>Python scripts</strong>, reducing manual workload.','Supported IT infrastructure and cloud security tools (<strong>Kali Linux, Ruby, Windows VMs</strong>).','Completed hands-on labs in <strong>Steganography</strong> and <strong>Capture-the-Flag (CTF)</strong> challenges.'],t:['Python','Kali Linux','CTF','Ruby']}
 ];
 const vols=[
  {c:'CU Blueprint',r:'Project Manager',d:'Sept 2023 – April 2024',l:'Ottawa, Ontario',b:['Managed a team of web developers, UI/UX designers, and a red team.','Established design, algorithm, testing, and debugging processes for a web project.','Handled project delivery tracking with Jira, Power BI, and Microsoft Office.']},
- {c:'CUSEC — Carleton Delegation',r:'Director of Technology',d:'Sept 2023 – April 2024',l:'Montreal, Quebec',b:["Administered all technology projects for Canada's largest SWE conference delegation.",'Executed website development supporting a database of up to 10k attendees.','Managed QA, image mirroring, website responsiveness, and integration testing.']},
+ {c:'CUSEC — Canadian University Software Engineering Conference',r:'Director of Technology',d:'Sept 2023 – April 2024',l:'Montreal, Quebec',b:['Directed all technology projects for Carleton’s delegation to <strong>Canada’s largest software engineering conference</strong>.','Developed the website, supporting a database of up to <strong>10,000 attendees</strong>, and led QA, responsive design, and integration testing.']},
  {c:'SCESoc',r:'VP Assistant External',d:'Sept 2024 – April 2025',l:'Ottawa, Ontario',b:['Coordinated partnerships with industry professionals and alumni.','Assisted in planning tech talks, info sessions, and networking nights.','Represented SCESoc in meetings with sponsors and external organizations.']},
  {c:'Kumon / Shoppers Drug Mart',r:'Teaching Assistant &amp; Pharmacy Assistant',d:'2018 – 2025',l:'Ottawa, Ontario',b:['<strong>Kumon (2018–2023):</strong> Marked tests and taught study strategies for Math and English students.','<strong>Shoppers Drug Mart (2023–2025):</strong> Managed patient records software and maintained store operations.']}
 ];
@@ -599,7 +615,7 @@ for(let i=0;i<40;i++)sStep();new ResizeObserver(sDraw).observe(spark);if(!RM)req
 themeSubs.push(()=>RM&&sDraw());
 
 /* ---------- skills ---------- */
-const skills={languages:[['C/C++',1],['Python',1],['Java',1],['SQL',1],['JavaScript'],['TypeScript'],['C#'],['Bash'],['COBOL'],['Rexx'],['Ruby']],frameworks:[['React',1],['Node.js',1],['Express.js'],['Flask'],['ASP.NET Core'],['Next.js'],['Razor Pages']],'cloud & data':[['GCP',1],['Azure',1],['Databricks',1],['AWS',1],['Synapse'],['Data Factory'],['SQL Server'],['Dataverse'],['RAG']],'devops & automation':[['Terraform',1],['Docker',1],['Kubernetes',1],['n8n',1],['Jenkins'],['Git'],['Grafana'],['Jira'],['Linux'],['Kali Linux'],['Ollama'],['Yocto']],salesforce:[['Apex',1],['LWC',1],['Salesforce Dev']]};
+const skills={languages:[['C/C++',1],['Python',1],['Go',1],['Java',1],['SQL',1],['JavaScript'],['TypeScript'],['HTML/CSS'],['C#'],['Bash'],['PHP'],['Ruby'],['COBOL'],['Rexx']],'embedded & networking':[['Embedded Linux',1],['Yocto'],['GDB'],['gTest'],['YANG / NBI',1],['gRPC',1],['Protobuf'],['TCP/IP']],'frameworks & databases':[['React',1],['Node.js',1],['Next.js'],['Express.js'],['Flask'],['Gin'],['ASP.NET Core'],['PostgreSQL',1],['pgvector'],['MySQL'],['SQL Server']],'data & AI':[['LLMs',1],['RAG',1],['n8n',1],['MCP',1],['LangChain'],['Ollama'],['Databricks',1],['Synapse'],['Data Factory'],['Power Platform']],'devops & cloud':[['Docker',1],['Kubernetes',1],['Terraform',1],['GCP',1],['Azure',1],['AWS'],['Jenkins'],['GitHub Actions'],['Git'],['Grafana'],['Jira'],['Linux'],['Kali Linux']],salesforce:[['Apex',1],['LWC',1]]};
 $('sg').innerHTML=Object.entries(skills).map(([g,a])=>`<div><b>${g}</b><div class="chips">${a.map(([n,p])=>`<span class="chip${p?' v':''}">${n}</span>`).join('')}</div></div>`).join('');
 const sph=$('sphere'),all=Object.values(skills).flat();
 sph.innerHTML=all.map(([n,p])=>`<span class="${p?'p':''}">${n}</span>`).join('');
@@ -628,53 +644,69 @@ help:`<span class="h">Available commands:</span>
   <span class="k">clear</span>      → Clear terminal
   <span class="k">help</span>       → Show this list`,
 about:`<span class="h">Shifat Ghazi</span> — Software Engineering Co-op Student at Carleton University — seeking Summer 2027 internship opportunities.
-Currently interning at <span class="k">Kinaxis</span> (Ottawa) working on GCC automation tooling (Java, SQL, Terraform, GCP, n8n, Salesforce/Apex/LWC).
-Previously: Data Engineer at the <span class="k">Government of Canada</span>, ML Research at Carleton, IT Security at Flex Point.
+Currently interning at <span class="k">Kinaxis</span>, building an AI self-service assistant and its n8n orchestration engine (Salesforce, MCP, GCP, Terraform).
+Previously: embedded software at <span class="k">Ciena</span>, Data Engineer at the <span class="k">Government of Canada</span>, ML Research at Carleton, IT Security at Flex Point.
 Holds a <span class="k">Government of Canada Secret Clearance</span> · GPA 3.7/4.0 · Expected graduation April 2028.`,
-skills:`<span class="k">LANGUAGES</span>   C/C++ · Python · Java · SQL · JavaScript · TypeScript · Apex · Bash · COBOL · Ruby
-<span class="k">FRAMEWORKS</span>  React · Node.js · Express.js · Flask · ASP.NET Core · Next.js · Lightning Web Components
-<span class="k">CLOUD</span>       GCP · Azure (Databricks, Synapse, Data Factory) · AWS · Terraform · Docker · Kubernetes
-<span class="k">TOOLS</span>       Git · Jenkins · Grafana · Jira · Linux · Kali · Ollama · Yocto · n8n
-<span class="k">SALESFORCE</span>  Apex · Lightning Web Components · Salesforce Development
-<span class="k">DATABASES</span>   SQL Server · Dataverse · SharePoint`,
-projects:`<span class="h">[1] NetWatch — Real-Time Network Anomaly Detection</span>
-     Stack: <span class="k">C++20 · Python · gRPC · Protobuf · Docker · inotify</span>
-     C++ daemon detects optical network anomalies via rolling Z-score; gRPC streaming API + live dashboard.
+skills:`<span class="k">LANGUAGES</span>   C · C++ (C++20) · Python · Go · Bash · Java · SQL · JavaScript · TypeScript · HTML · CSS · C# · PHP · Ruby · COBOL · Rexx
+<span class="k">EMBEDDED</span>    Embedded Linux (Yocto) · syscalls · IPC · HW/SW integration · GDB · gTest · ptest
+<span class="k">NETWORKING</span>  Optical networking · YANG / NBI · gRPC · Protobuf · network telemetry · TCP/IP
+<span class="k">DEVOPS</span>      Git · Bitbucket · Jenkins · GitHub Actions · Docker · Kubernetes · Grafana · Terraform · GCP · Azure · AWS · Linux
+<span class="k">FRAMEWORKS</span>  Gin · React · Node.js · Express.js · Flask · ASP.NET Core · Next.js · Salesforce (Apex, LWC)
+<span class="k">DATABASES</span>   PostgreSQL · MySQL · pgvector · SQL Server · Dataverse
+<span class="k">DATA & AI</span>   Databricks · Power Platform · LLMs · RAG · semantic search · LangChain · n8n · MCP · Ollama`,
+projects:`<span class="h">[1] Incident Autopilot — AI Incident-Response Agent</span>
+     Stack: <span class="k">TypeScript · Next.js · Kubernetes · Terraform · LLM tool calling</span>
+     LLM agent with 7 telemetry tools and human-approved fixes; 9-scenario fault benchmark.
+     <span class="a">→</span> <a href="https://github.com/shifatghazi/incident-autopilot" target="_blank" rel="noopener">github.com/shifatghazi/incident-autopilot</a>
+<span class="h">[2] NetWatch — Network Anomaly Detection Engine</span>
+     Stack: <span class="k">C++20 · gRPC · Protobuf · Docker · WebAssembly</span>
+     Rolling Z-score detection on 4 optical metrics from 3 nodes at 1 Hz, streamed live over gRPC.
      <span class="a">→</span> <a href="https://github.com/shifatghazi/netwatch" target="_blank" rel="noopener">github.com/shifatghazi/netwatch</a>
-<span class="h">[2] Concurrency Across Shared Memory</span>
+<span class="h">[3] LocaleForge — Localization Pipeline</span>
+     Stack: <span class="k">Go · Gin · PostgreSQL · pgvector · MySQL · Docker · CI/CD</span>
+     REST service with RAG translation suggestions, LLM output validation and 3 storage backends.
+     <span class="a">→</span> <a href="https://github.com/shifatghazi/localeforge" target="_blank" rel="noopener">github.com/shifatghazi/localeforge</a>
+<span class="h">[4] Concurrency Across Shared Memory</span>
      Stack: <span class="k">C · Semaphores · Shared Memory · Linux</span>
      Deadlock-free & livelock-free multi-process DB coordination.
      <span class="a">→</span> <a href="https://github.com/shifatghazi/Concurrency-Across-Shared-Memory-" target="_blank" rel="noopener">github.com/shifatghazi/Concurrency-Across-Shared-Memory-</a>
-<span class="h">[3] Text-Based Facebook</span>
+<span class="h">[5] Text-Based Facebook</span>
      Stack: <span class="k">C · Linked Lists · Memory Management</span>
      Social network built from scratch with dynamic memory allocation.
      <span class="a">→</span> <a href="https://github.com/shifatghazi/Text-Based-Facebook-Software" target="_blank" rel="noopener">github.com/shifatghazi/Text-Based-Facebook-Software</a>
-<span class="h">[4] Graphics-Based 4×4 Card Game</span>
+<span class="h">[6] Graphics-Based 4×4 Card Game</span>
      Stack: <span class="k">Java · Processing · OOP</span>
      Interactive graphical card game with custom rendering.
      <span class="a">→</span> <a href="https://github.com/shifatghazi/Graphics-Based-Game-Development---4x4-Card-Game" target="_blank" rel="noopener">github.com/shifatghazi/Graphics-Based-Game-Development---4x4-Card-Game</a>
-<span class="h">[5] Weather App</span>
+<span class="h">[7] Weather App</span>
      Stack: <span class="k">React · JavaScript · CSS</span>
      Component-based weather app with API integration.
      <span class="a">→</span> <a href="https://github.com/shifatghazi/Weather-App" target="_blank" rel="noopener">github.com/shifatghazi/Weather-App</a>
-<span class="h">[6] NBA Stats Database</span>
+<span class="h">[8] NBA Stats Database</span>
      Stack: <span class="k">Python · SQLite · Raw SQL</span>
      Relational DB with Python CLI querying players, teams, games &amp; seasons.
      <span class="a">→</span> <a href="https://github.com/shifatghazi/NBA-Stats-Database" target="_blank" rel="noopener">github.com/shifatghazi/NBA-Stats-Database</a>`,
 experience:`<span class="h">Kinaxis</span> — Software Engineer Intern  <span class="k">[Sept 2026 – Present]</span>
-  AI-driven Intelligent Front Door · Apex/LWC · n8n agentic workflows + MCP · Coveo · REST APIs · GCP/Terraform
+  Intelligent Front Door AI assistant (Apex/LWC) · 20% lower LLM token usage
+  n8n orchestration engine · ~15 agentic workflows, 100+ nodes · MCP servers
+  10,000+ items indexed from 4 sources · Coveo · microservices · REST API endpoints · GCP/Terraform
 
 <span class="h">Ciena</span> — Software Engineer Intern  <span class="k">[Sept 2025 – Aug 2026]</span>
-  Waveserver optical networking · C/C++/Python · YANG NBI migration · Model Translator routing
+  Embedded software in C/C++/Python on Embedded Linux (Yocto) · 3,000+ lines across ~100 files
+  Model Translator routing · YANG NBI migration · HW/SW integration testing · GDB/gTest/ptest
 
 <span class="h">Government of Canada</span> — Data Engineer Intern  <span class="k">[Jan–Aug 2025]</span>
-  Governance app · Power Apps · ETL pipelines · Azure Databricks · 50% workflow reduction
+  Governance App (Power Apps) · 2,000+ data points · RBAC · 50% lower workflow complexity
+  ~15 Power BI dashboards · SQL + Python ETL on Azure · 30 Power Automate nodes · 5 releases
 
 <span class="h">Carleton University</span> — Undergraduate ML Research Assistant  <span class="k">[May–Aug 2025]</span>
   LLMs for cybersecurity · RAG pipelines · Firewall log analysis · Ollama
 
 <span class="h">Flex Point Security</span> — IT Security Intern  <span class="k">[May–Aug 2024]</span>
-  Python automation · Kali Linux · CTF challenges · IT infrastructure`,
+  Python automation · Kali Linux · CTF challenges · IT infrastructure
+
+<span class="h">CUSEC</span> — Director of Technology  <span class="k">[Sept 2023 – April 2024]</span>
+  Canadian University Software Engineering Conference · led technology for Carleton's delegation`,
 contact:`<span class="k">EMAIL</span>    shifatghazi@cmail.carleton.ca
 <span class="k">GITHUB</span>   <a href="https://github.com/shifatghazi" target="_blank" rel="noopener">https://github.com/shifatghazi</a>
 <span class="k">LINKEDIN</span> <a href="https://linkedin.com/in/shifat-ghazi" target="_blank" rel="noopener">https://linkedin.com/in/shifat-ghazi</a>
